@@ -1,0 +1,125 @@
+body { 
+    background-color: #f7f7f7; 
+    padding-top: 60px; 
+}
+
+/* Header cố định trên cùng */
+#main-header { 
+    position: fixed; 
+    top: 0; 
+    left: 0; 
+    right: 0; 
+    height: 60px; 
+    z-index: 9999; 
+    background-color: #ffffff; 
+    border-bottom: 1px solid #dee2e6;
+    overflow: visible !important; 
+}
+
+/* Sidebar mặc định ẩn sang trái trên mọi thiết bị */
+#sidebar { 
+    position: fixed; 
+    top: 60px; 
+    left: -270px; 
+    bottom: 0; 
+    width: 250px; 
+    background-color: #ffffff; 
+    border-right: 1px solid #dee2e6; 
+    overflow-y: auto; 
+    z-index: 10500 !important; 
+    transition: left 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    display: block !important;
+}
+
+/* Trạng thái khi mở Sidebar */
+#sidebar.show {
+    left: 0 !important;
+    box-shadow: 5px 0 20px rgba(0, 0, 0, 0.2);
+}
+
+/* Khung nội dung chính */
+#main-content-wrapper { 
+    margin-left: 0; 
+    padding: 20px; 
+    transition: margin-left 0.3s ease;
+}
+
+/* Trên màn hình máy tính: đẩy nội dung khi mở Sidebar */
+@media (min-width: 992px) {
+    #main-content-wrapper.sidebar-open {
+        margin-left: 250px;
+    }
+}
+
+/* Lớp phủ làm mờ màn hình trên điện thoại */
+#sidebar-backdrop {
+    position: fixed;
+    top: 60px;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 10400;
+    display: none;
+}
+
+#sidebar-backdrop.show {
+    display: block;
+}
+
+/* Nút icon mở menu */
+#toggle-sidebar-btn {
+    touch-action: manipulation;
+    user-select: none;
+    cursor: pointer;
+}
+
+/* Dropdown Menu Header */
+.dropdown { 
+    position: relative; 
+}
+
+.dropdown:hover > .dropdown-menu { 
+    display: block; 
+    margin-top: 10px; 
+}
+
+.dropdown-menu {
+    z-index: 10000 !important;
+    box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.15);
+    border-top: 3px solid #0d6efd;
+}
+
+.dropdown-menu-end {
+    right: 0 !important;
+    left: auto !important;
+}
+
+.dropdown-menu::before {
+    content: "";
+    display: block;
+    position: absolute;
+    top: -20px;
+    left: 0;
+    width: 100%;
+    height: 20px;
+    background: transparent;
+}
+
+/* Avatar và link menu */
+.user-avatar { 
+    object-fit: cover; 
+    border: 2px solid #dee2e6; 
+}
+
+.active-link .nav-link { 
+    background-color: #e9ecef; 
+    font-weight: bold; 
+    color: #0d6efd !important; 
+    border-radius: 5px; 
+}
+
+.nav-link.text-dark:hover { 
+    background-color: #f8f9fa; 
+    border-radius: 5px; 
+}
